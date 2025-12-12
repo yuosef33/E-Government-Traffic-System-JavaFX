@@ -5,7 +5,6 @@ import com.mongodb.client.FindIterable;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
-import Rmi.User;
 import com.yuosef.demo1.RMIServer.Models.ServerUser;
 import com.yuosef.demo1.RMIServer.Models.UserRole;
 import org.bson.Document;

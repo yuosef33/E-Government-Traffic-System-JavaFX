@@ -1,6 +1,5 @@
 package Rmi;
 
-import com.yuosef.demo1.Models.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -12,7 +11,7 @@ import java.io.Serializable;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class User implements Serializable {
+public class UserDto implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private String id;

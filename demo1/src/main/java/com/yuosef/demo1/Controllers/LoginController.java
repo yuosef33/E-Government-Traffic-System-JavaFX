@@ -1,7 +1,7 @@
 package com.yuosef.demo1.Controllers;
 
 import Rmi.SignIn;
-import Rmi.User;
+import Rmi.UserDto;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -32,7 +32,7 @@ public class LoginController {
         }
         try {
             SignIn signIn = (SignIn) Naming.lookup("rmi://localhost/signIn");
-            User user = signIn.logIn(name, password);
+            UserDto user = signIn.logIn(name, password);
             if (user != null) {
                 System.out.println("successfully login");
                 System.out.println(user.getId());
@@ -54,12 +54,30 @@ public class LoginController {
     public void backToRegister(){
         goToRegisterForm();
     }
-    private void goToHomeForm(User user) {
+    private void goToHomeForm(UserDto user) {
+        String Page="CitizenHome";
+        if(user.getRole().equals("CITIZEN")) {
+            Page="CitizenHome";
+        }else if(user.getRole().equals("OFFICER")) {
+            Page="OfficerHomePage";
+        }else if(user.getRole().equals("ADMIN")) {
+            Page="AdminHomePage";
+        }
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/yuosef/demo1/HomePage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/yuosef/demo1/"+Page+".fxml"));
             Parent root = loader.load();
-            HomePageController homePageController=loader.getController();
-            homePageController.currentUser(user);
+            if (Page=="CitizenHome") {
+                CitizenHomePageController homePageController = loader.getController();
+                homePageController.currentUser(user);
+            }
+            else if (Page=="OfficerHomePage") {
+                OfficerHomePageController homePageController = loader.getController();
+                homePageController.currentUser(user);
+            }
+            else if (Page=="AdminHomePage") {
+                AdminHomePageController homePageController = loader.getController();
+                homePageController.currentUser(user);
+            }
             Scene scene = new Scene(root);
             Stage stage = (Stage) btnLogin.getScene().getWindow();
             stage.setScene(scene);

@@ -1,7 +1,6 @@
 package com.yuosef.demo1.Controllers;
 
 import Rmi.SignIn;
-import Rmi.User;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
